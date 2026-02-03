@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My U</title>
+    <style>
+        /* ستايل صفحة الدخول الخاص بك */
+        body {
+            background-image: url("back.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h3, h4 {
+            color: #858585;
+            margin: 5px 0;
+        }
+
+        /* الكارت الرمادي الخاص بك */
+        .login-card {
+            display: block; 
+            border-radius: 10px;
+            background-color: #414140;
+            width: 250px;
+            height: 400px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        #input1, #input2 {
+            width: 200px;
+            height: 30px;
+            border: 1px solid #333;
+            background: #b4b4b4;
+            margin-bottom: 15px;
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+
+        #bu {
+            width: 200px;
+            height: 35px;
+            border: 1px solid #333;
+            background: #525250;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #lo {
+            width: 150px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        /* --- ستايل الجدول (النتيجة) --- */
+        #result-container {
+            display: none; /* مخفي في البداية */
+            width: 95%;
+            max-width: 500px;
+        }
+
+        .result-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #666;
+            padding: 12px;
+            font-size: 13px;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .course-name {
+            text-align: right;
+            font-weight: 500;
+            padding-right: 15px;
+        }
+
+        .footer-summary {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: #fff;
+            border-top: 2px solid #eee;
+        }
+
+        .summary-box { text-align: center; }
+        .summary-label { display: block; font-size: 11px; color: #999; }
+        .summary-value { font-size: 16px; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div id="login-section" class="login-card">
+        <br>
+        <img id="lo" src="logo.png">
+        <br>
+        <h3>بوابة الخدمات الطلابية</h3>
+        <h4>نظام ابن الهيثم - جامعة المنصورة</h4>
+        <br>
+        <br>
+        <input type="text" id="input1" placeholder="Username">
+        <input type="password" id="input2" placeholder="Password">
+        <br><br>
+        <input type="button" id="bu" value="Exam Result" onclick="revealResult()">
+    </div>
+
+    <div id="result-container">
+        <h3>عبير السيد اسماعيل</h3>
+        <h4>المستوى الاول - كلية الصيدلة - جامعة المنصورة</h4>
+        <div class="result-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المقرر</th>
+                        <th>الساعات</th>
+                        <th>الدرجة</th>
+                        <th>التقدير</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="course-name">Analytical Chemistry 1</td><td>3.0</td><td>95</td><td>A</td></tr>
+                    <tr><td class="course-name">Organic Chemistry 1</td><td>3.0</td><td>58</td><td>F</td></tr>
+                    <tr><td class="course-name">Pharmacy Orientation</td><td>1.0</td><td>85</td><td>A-</td></tr>
+                    <tr><td class="course-name">Medicinal Plants</td><td>3.0</td><td>55</td><td>F</td></tr>
+                    <tr><td class="course-name">Medical Terminology</td><td>1.0</td><td>83</td><td>B+</td></tr>
+                    <tr><td class="course-name">Mathematics</td><td>1.0</td><td>80</td><td>B</td></tr>
+                    <tr><td class="course-name">Information Technology</td><td>2.0</td><td>97</td><td>A+</td></tr>
+                </tbody>
+            </table>
+            <div class="footer-summary">
+                <div class="summary-box">
+                    <span class="summary-label">الساعات المسجلة</span>
+                    <span class="summary-value">14.0</span>
+                </div>
+                <div class="summary-box">
+                    <span class="summary-label">المعدل الفصلي</span>
+                    <span class="summary-value">1.58</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealResult() {
+            var user = document.getElementById("input1").value;
+            var pass = document.getElementById("input2").value;
+            
+            var loginSection = document.getElementById("login-section");
+            var resultContainer = document.getElementById("result-container");
+
+            // التحقق من البيانات (نفس بياناتك)
+            if (user === "abeer112007" && pass === "809080") {
+                loginSection.style.display = "none"; // إخفاء كارت الدخول
+                resultContainer.style.display = "block"; // إظهار الجدول
+            } else {
+                alert("Incorrect Username or Password!");
+            }
+        }
+    </script>
+
+</body>
+</html>
